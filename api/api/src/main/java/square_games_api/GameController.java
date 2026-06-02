@@ -2,6 +2,7 @@ package square_games_api;
 
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Locale;
 import java.util.UUID;
 
 @RestController
@@ -15,8 +16,11 @@ public class GameController {
     }
 
     @PostMapping
-    public GameResponse createGame(@RequestBody GameCreationParams params) {
-        return gameService.createGame(params);
+    public GameResponse createGame(
+        @RequestBody GameCreationParams params,
+        Locale locale
+    ) {
+        return gameService.createGame(params, locale);
     }
 
     @GetMapping("/{gameId}")
